@@ -18,8 +18,8 @@ In e-commerce websites, sellers often upload products and choose the category by
 - **Dataset name:** E-commerce Text Classification
 - **Source:** Kaggle (Saurabh Shahane)
 - **Link:** https://www.kaggle.com/datasets/saurabhshahane/ecommerce-text-classification
-- **License:** 
-Attribution 4.0 International (CC BY 4.0)
+- **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **Original source:** Gautam. (2019). *E commerce text dataset* (version 2) 
 
 
 
@@ -135,6 +135,47 @@ These are example product descriptions (not copied from the dataset):
 - `Men's cotton casual slim fit shirt, full sleeves, blue, size large` → **Clothing & Accessories**
 - `Non-stick aluminum cooking pan with glass lid for kitchen use` → **Household**
 
+## How to Run
+
+You need Python 3.12+ and [uv](https://docs.astral.sh/uv/). Run every command from the project folder.
+
+### 1. Install the dependencies
+
+```bash
+uv sync
+```
+
+### 2. Run the app
+
+The trained model is already in `models/`, so you can start the app right away:
+
+```bash
+uv run streamlit run app.py
+```
+
+### 3. Reproduce the results
+
+The cleaned dataset is included, so these commands work without downloading anything from Kaggle:
+
+```bash
+uv run python src/preprocessing.py    # show the preprocessing steps
+uv run python src/tfidf_features.py   # compare TF-IDF settings
+uv run python src/train.py            # train and compare the models
+uv run python src/error_analysis.py   # inspect wrong predictions
+uv run python src/save_models.py      # save the best model
+```
+
+The NLTK stopword list is downloaded automatically on the first run.
+
+### 4. Rebuild the cleaned dataset (optional)
+
+The raw file is not in this repository. Download it from the Kaggle link above, save it as `dataset/ecommerceDataset.csv`, then run:
+
+```bash
+uv run python src/inspection.py
+uv run python src/prepare_data.py
+```
+
 ## Project Structure
 ```text
 intellegent_product_categorization/
@@ -163,3 +204,4 @@ intellegent_product_categorization/
 ├── project_paper.md
 ├── pyproject.toml
 └── README.md
+```
