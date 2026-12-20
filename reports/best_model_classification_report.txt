@@ -1,0 +1,23 @@
+BEST MODEL (by macro F1)
+Model: Linear SVM
+Preprocessing: keep_stopwords
+N-grams: unigrams (1,1)
+Train shape: (22224, 69625)
+Test shape: (5557, 69625)
+Accuracy: 0.962210
+Macro Precision: 0.964335
+Macro Recall: 0.960178
+Macro F1: 0.962194
+Weighted F1: 0.962179
+
+Classification report:
+                        precision    recall  f1-score   support
+
+                 Books     0.9641    0.9479    0.9559      1247
+Clothing & Accessories     0.9832    0.9815    0.9824      1135
+           Electronics     0.9578    0.9397    0.9487      1062
+             Household     0.9522    0.9716    0.9618      2113
+
+              accuracy                         0.9622      5557
+             macro avg     0.9643    0.9602    0.9622      5557
+          weighted avg     0.9623    0.9622    0.9622      5557

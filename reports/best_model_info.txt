@@ -1,0 +1,4 @@
+model_name=Linear SVM
+preprocessing=keep_stopwords
+ngrams=unigrams (1,1)
+macro_f1=0.962194
